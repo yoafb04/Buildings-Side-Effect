@@ -1,324 +1,266 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Buildings Side Effect</title>
 <style>
-/* General Body */
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #f8f9fa;
-  color: #222;
-  margin: 0;
-  padding: 50px 80px;
-}
-
-/* Header */
-h1 {
-  text-align: center;
-  font-size: 2.3em;
-  margin-bottom: 5px;
-}
-p.subtitle {
-  text-align: center;
-  font-size: 1.05em;
-  color: #555;
-  margin-bottom: 60px;
-}
-
-/* Grid Layout */
-.top-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  margin-bottom: 70px;
-}
-@media(max-width: 1000px) {
-  .top-grid {
-    grid-template-columns: 1fr;
+  :root{
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --muted: #666;
+    --text: #222;
+    --shadow: 0 6px 16px rgba(0,0,0,0.08);
   }
-}
+  html,body{height:100%;} 
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 48px 64px;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    box-sizing: border-box;
+  }
 
-/* Cards */
-.input-card, .output-card, .paragraph-card {
-  background: #fff;
-  padding: 40px;
-  border-radius: 14px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-  margin-bottom: 30px;
-}
+  @media (max-width: 900px) { body { padding: 36px 28px; } }
+  @media (max-width: 600px) { body { padding: 18px 14px; } }
 
-/* Labels and hints */
-label {
-  display: block;
-  font-weight: bold;
-  margin-top: 20px;
-  margin-bottom: 5px;
-}
-.hint {
-  font-size: 0.85em;
-  color: #666;
-  margin-bottom: 10px;
-}
+  h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin: 0 0 6px 0;
+    line-height: 1.05;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 1.02rem;
+    color: #555;
+    margin: 8px 0 34px 0;
+  }
+  @media (max-width:600px){
+    h1 { font-size: 1.6rem; }
+    .subtitle { font-size: 0.95rem; margin-bottom: 20px; }
+  }
 
-/* Slider styling */
-input[type=range] {
-  -webkit-appearance: none;
-  width: 100%;
-  height: 10px;
-  border-radius: 5px;
-  background: #ddd;
-  outline: none;
-  cursor: pointer;
-  margin-bottom: 25px;
-}
-input[type=range]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 24px;
-  height: 24px;
-  background: #333;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background 0.3s, transform 0.2s;
-}
-input[type=range]::-webkit-slider-thumb:hover {
-  background: #555;
-  transform: scale(1.2);
-}
-input[type=range]::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
-  background: #333;
-  border-radius: 50%;
-  cursor: pointer;
-}
+  .top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+  @media (max-width:1050px) { .top-grid { grid-template-columns: 1fr; gap: 20px; } }
 
-/* Output Card */
-.output-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.output-card .highlight {
-  font-weight: bold;
-  font-size: 1.2em;
-  margin: 12px 0;
-}
-#smallDescription {
-  margin-top: 25px;
-  font-size: 1.05em;
-  font-weight: 500;
-  text-align: center;
-  color: #333;
-  line-height: 1.6em;
-}
-#recommendation {
-  margin-top: 20px;
-  font-size: 1.05em;
-  font-weight: 500;
-  text-align: center;
-  line-height: 1.6em;
-  font-style: italic;
-}
+  .card {
+    background: var(--card);
+    padding: 34px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  @media (max-width:600px){ .card { padding: 18px; border-radius:10px; } }
 
-/* Gauge */
-.gauge-container {
-  width: 100%;
-  background: #e0e0e0;
-  border-radius: 14px;
-  overflow: hidden;
-  height: 28px;
-  margin-top: 25px;
-  position: relative;
-}
-.gauge-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(to right, #6ab04c, #f1c40f, #e74c3c);
-  transition: width 0.3s;
-}
-.gauge-label {
-  position: absolute;
-  width: 100%;
-  text-align: center;
-  top: 0;
-  line-height: 28px;
-  font-weight: bold;
-  color: #222;
-}
+  label { display:block; font-weight:600; margin-top:16px; margin-bottom:6px; }
+  .hint { font-size:0.86rem; color:var(--muted); margin-bottom:8px; }
 
-/* Paragraph Cards */
-.paragraph-card h3 {
-  margin-top: 0;
-  margin-bottom: 12px;
-  color: #222;
-  font-size: 1.15em;
-}
-.paragraph-card p {
-  text-align: justify;
-  line-height: 1.7em;
-  margin-bottom: 0;
-}
+  input[type=range]{
+    -webkit-appearance:none;
+    width:100%;
+    height:14px;
+    border-radius:10px;
+    background:#e6e6e6;
+    margin-bottom:18px;
+    cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:28px;height:28px;border-radius:50%;
+    background:#333; box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    transition:transform .12s ease, background .12s ease;
+  }
+  input[type=range]:active::-webkit-slider-thumb{ transform:scale(1.05); }
+  input[type=range]::-moz-range-thumb{ width:28px;height:28px;border-radius:50%; background:#333; }
 
-/* References */
-.references p {
-  font-size: 0.9em;
-  color: #555;
-  margin-bottom: 6px;
-}
+  @media (max-width:600px){
+    input[type=range] { height:20px; }
+    input[type=range]::-webkit-slider-thumb { width:34px; height:34px; }
+  }
 
-/* Recommendation Colors */
-.recommendation-tea {
-  color: #27ae60; /* green */
-}
-.recommendation-moderate {
-  color: #d35400; /* orange */
-}
-.recommendation-coffee {
-  color: #8e44ad; /* deep purple / dark coffee */
-}
+  .output-center { display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .highlight { font-weight:700; font-size:1.15rem; margin:10px 0; }
+  @media (max-width:600px){ .highlight { font-size:1rem; } }
+
+  .gauge-container{
+    width:100%; height:30px; background:#e9e9e9; border-radius:12px; overflow:hidden; margin-top:20px; position:relative;
+  }
+  .gauge-fill{ height:100%; width:0%; background: linear-gradient(90deg,#6ab04c,#f1c40f,#e74c3c); transition:width .25s ease; }
+  .gauge-label{ position:absolute; left:0; right:0; top:0; bottom:0; display:flex; align-items:center; justify-content:center; font-weight:600; color:#222; font-size:0.88rem; }
+
+  .paragraph-card { margin-bottom:18px; padding:18px; border-radius:10px; background:var(--card); box-shadow:var(--shadow); }
+  .paragraph-card h3 { margin:0 0 8px 0; font-size:1.05rem; }
+  .paragraph-card p { margin:0; line-height:1.6; text-align:justify; font-size:0.96rem; color:#333; }
+
+  @media (max-width:600px){
+    .paragraph-card h3 { font-size:1rem; }
+    .paragraph-card p { font-size:0.92rem; }
+  }
+
+  .recommendation-tea{ color:#27ae60; font-style:normal; }
+  .recommendation-moderate{ color:#d35400; }
+  .recommendation-coffee{ color:#8e44ad; }
+
+  .muted-small{ font-size:0.9rem; color:#666; margin-top:10px; }
 </style>
 </head>
 <body>
 
-<h1>Buildings’ Side Effect</h1>
-<p class="subtitle">Adjust the sliders to see how a building's visual characteristics may relate to psychological and depressive effects in real time.</p>
+  <h1>Buildings’ Side Effect</h1>
+  <p class="subtitle">Adjust the sliders to see how a building's visual characteristics may relate to psychological and depressive effects in real time.</p>
 
-<div class="top-grid">
-  <!-- Input Section -->
-  <div class="input-card">
-    <label for="symmetry">Symmetry</label>
-    <div class="hint">0 = very asymmetrical, 10 = perfectly symmetrical</div>
-    <input type="range" id="symmetry" min="0" max="10" value="5">
+  <div class="top-grid">
+    <!-- INPUT -->
+    <div class="card" id="inputCard">
+      <label for="symmetry">Symmetry</label>
+      <div class="hint">0 = very asymmetrical, 10 = perfectly symmetrical</div>
+      <input type="range" id="symmetry" min="0" max="10" value="5" step="0.1">
 
-    <label for="ornamentation">Ornamentation</label>
-    <div class="hint">0 = minimal decoration, 10 = highly decorative/classical</div>
-    <input type="range" id="ornamentation" min="0" max="10" value="5">
+      <label for="ornamentation">Ornamentation</label>
+      <div class="hint">0 = minimal decoration, 10 = highly decorative/classical</div>
+      <input type="range" id="ornamentation" min="0" max="10" value="5" step="0.1">
 
-    <label for="coldness">Color & Material Coldness</label>
-    <div class="hint">0 = warm and inviting, 10 = cold, grey, concrete-like</div>
-    <input type="range" id="coldness" min="0" max="10" value="5">
+      <label for="coldness">Color & Material Coldness</label>
+      <div class="hint">0 = warm and inviting, 10 = cold, grey, concrete-like</div>
+      <input type="range" id="coldness" min="0" max="10" value="5" step="0.1">
 
-    <label for="proportion">Proportion Deviation</label>
-    <div class="hint">0 = perfect human-scale, 10 = extreme or oppressive proportions</div>
-    <input type="range" id="proportion" min="0" max="10" value="5">
+      <label for="proportion">Proportion Deviation</label>
+      <div class="hint">0 = perfect human-scale, 10 = extreme or oppressive proportions</div>
+      <input type="range" id="proportion" min="0" max="10" value="5" step="0.1">
 
-    <label for="context">Context Fit</label>
-    <div class="hint">0 = harmonizes with surroundings, 10 = clashes heavily</div>
-    <input type="range" id="context" min="0" max="10" value="5">
-  </div>
-
-  <!-- Output Section -->
-  <div class="output-card">
-    <p class="highlight" id="uglinessScore">Ugliness Score: 0 / 10</p>
-    <p class="highlight" id="depressionImpact">Associated Depression Impact: 0 / 10</p>
-
-    <div class="gauge-container">
-      <div class="gauge-fill" id="gaugeFill"></div>
-      <div class="gauge-label" id="gaugeLabel">Classical → Brutalist</div>
+      <label for="context">Context Fit</label>
+      <div class="hint">0 = harmonizes with surroundings, 10 = clashes heavily</div>
+      <input type="range" id="context" min="0" max="10" value="5" step="0.1">
     </div>
 
-    <p id="smallDescription">Adjust the sliders to see the effect.</p>
-    <p id="recommendation"></p>
-  </div>
-</div>
+    <!-- OUTPUT -->
+    <div class="card output-center" id="outputCard">
+      <p class="highlight" id="uglinessScore">Ugliness Score: 0 / 10</p>
+      <p class="highlight" id="depressionImpact">Associated Depression Impact: 0 / 10</p>
 
-<!-- Paragraph Cards -->
-<div id="result"></div>
+      <div class="gauge-container" aria-hidden="true">
+        <div class="gauge-fill" id="gaugeFill"></div>
+        <div class="gauge-label" id="gaugeLabel">Classical → Brutalist</div>
+      </div>
+
+      <p id="smallDescription" class="muted-small">Adjust the sliders to see the effect.</p>
+      <p id="recommendation" style="margin-top:12px;"></p>
+    </div>
+  </div>
+
+  <!-- Paragraph Cards -->
+  <div id="result"></div>
 
 <script>
-const sliders = ['symmetry', 'ornamentation', 'coldness', 'proportion', 'context'];
-sliders.forEach(id => {
-  document.getElementById(id).addEventListener('input', updateResults);
-});
+  const elSym = document.getElementById('symmetry');
+  const elOrn = document.getElementById('ornamentation');
+  const elCold = document.getElementById('coldness');
+  const elProp = document.getElementById('proportion');
+  const elCtx  = document.getElementById('context');
 
-function updateResults() {
-  const symmetry = parseFloat(document.getElementById('symmetry').value);
-  const ornamentation = parseFloat(document.getElementById('ornamentation').value);
-  const coldness = parseFloat(document.getElementById('coldness').value);
-  const proportion = parseFloat(document.getElementById('proportion').value);
-  const context = parseFloat(document.getElementById('context').value);
+  const elUgliness = document.getElementById('uglinessScore');
+  const elDepImpact = document.getElementById('depressionImpact');
+  const elGaugeFill = document.getElementById('gaugeFill');
+  const elGaugeLabel = document.getElementById('gaugeLabel');
+  const elSmallDesc = document.getElementById('smallDescription');
+  const elRecommendation = document.getElementById('recommendation');
+  const elResult = document.getElementById('result');
 
-  const ugliness = ((10 - symmetry) + (10 - ornamentation) + coldness + proportion + context) / 5;
-  let depressionImpact = ugliness * 1.2;
-  if (depressionImpact > 10) depressionImpact = 10;
+  [elSym, elOrn, elCold, elProp, elCtx].forEach(el => {
+    el.addEventListener('input', updateResults, { passive: true });
+  });
 
-  // Update output
-  document.getElementById('uglinessScore').innerText = `Ugliness Score: ${ugliness.toFixed(1)} / 10`;
-  document.getElementById('depressionImpact').innerText = `Associated Depression Impact: ${depressionImpact.toFixed(1)} / 10`;
-
-  const gaugePercent = ugliness * 10;
-  document.getElementById('gaugeFill').style.width = gaugePercent + '%';
-  document.getElementById('gaugeLabel').innerText = `Classical → Brutalist (${ugliness.toFixed(1)})`;
-
-  // Enhanced description
-  let smallDesc = '';
-  if (ugliness < 3) {
-    smallDesc = "This building is visually harmonious, likely promoting positive mood, comfort, and psychological well-being, providing a sense of calm and balance in the environment.";
-  } else if (ugliness < 6) {
-    smallDesc = "This building has moderate visual impact; subtle effects on mood may occur during prolonged exposure, possibly causing mild cognitive or emotional fatigue.";
-  } else if (ugliness < 8) {
-    smallDesc = "This building may feel harsh, cold, or imposing. Prolonged exposure could contribute to negative emotional responses, mild stress, or discomfort due to visual tension and lack of harmony.";
-  } else {
-    smallDesc = "This building is visually jarring, oppressive, or discordant. Extended exposure may increase stress, tension, or depressive feelings, impairing mood, attention, and cognitive function due to environmental strain.";
+  function computeUgliness(symmetry, ornamentation, coldness, proportion, context) {
+    return ((10 - symmetry) + (10 - ornamentation) + coldness + proportion + context) / 5;
   }
-  document.getElementById('smallDescription').innerText = smallDesc;
 
-// Prescription / Beverage Recommendation with colors
-let recommendation = '';
-if (depressionImpact >= 6) {
-  recommendation = "<span class='recommendation-tea'>Recommendation: Based on the elevated depressive impact, it is advisable to integrate calming and restorative beverages into your daily routine. Herbal teas, such as Green Tea, Chamomile, or Rooibos, have been associated with relaxation, stress reduction, and mild mood improvement. Consuming these teas in a calm environment, ideally with natural light or a pleasant view, can complement adjustments to your surroundings and support emotional well-being over time.</span>";
-} else if (depressionImpact <= 3) {
-  recommendation = "<span class='recommendation-coffee'>Recommendation: The environment appears visually harmonious, promoting a positive mood. To further enhance alertness and cognitive performance, consider enjoying coffee. Options include Espresso, Latte, or Cappuccino, with traditional Italian or Cuban coffee varieties recommended for strong stimulation and rich flavor. Mindful consumption in a pleasant setting can elevate mood and maintain focus.</span>";
-} else {
-  recommendation = "<span class='recommendation-moderate'>Recommendation: The environment has a moderate impact on mood. A balanced approach with either a light coffee or a soothing tea may be appropriate. Consider beverages such as Black Tea, Oolong Tea, or a mild Espresso, which can help maintain alertness while providing gentle mood support. Incorporating these drinks alongside short breaks or exposure to pleasant surroundings may optimize both cognitive performance and emotional well-being.</span>";
-}
-document.getElementById('recommendation').innerHTML = recommendation;
+  function updateResults(){
+    const symmetry = parseFloat(elSym.value)   || 0;
+    const ornamentation = parseFloat(elOrn.value) || 0;
+    const coldness = parseFloat(elCold.value)   || 0;
+    const proportion = parseFloat(elProp.value) || 0;
+    const context = parseFloat(elCtx.value)     || 0;
 
+    const ugliness = computeUgliness(symmetry, ornamentation, coldness, proportion, context);
+    let depressionImpact = ugliness * 1.2;
+    if (depressionImpact > 10) depressionImpact = 10;
 
-  // Detailed paragraph cards
-  const description = `
-<div class="paragraph-card">
-<h3>1. Psychological Impact of "Ugly" Environments</h3>
-<p>Buildings that are harsh, cold, or visually jarring can elicit negative emotional responses, including sadness, irritability, or tension. Minimal natural light, oppressive scale, monochrome materials, and chaotic ornamentation exacerbate stress and reduce overall well-being (Evans, 2003; Kaplan & Kaplan, 1989). Extended exposure may subtly influence mood and behavior, particularly in sensitive individuals.</p>
-</div>
+    elUgliness.innerText = `Ugliness Score: ${ugliness.toFixed(1)} / 10`;
+    elDepImpact.innerText = `Associated Depression Impact: ${depressionImpact.toFixed(1)} / 10`;
 
-<div class="paragraph-card">
-<h3>2. The "Ugliness → Mood" Pathway</h3>
-<p>Human perception of architecture depends on symmetry, proportion, color harmony, and visual complexity. Spaces deviating strongly from these principles can trigger mild stress responses, negative affect, and cognitive strain (Vartanian et al., 2015). Harmonious environments elevate mood, enhance cognition, and provide restorative experiences. The contrast between aesthetically pleasing and harsh surroundings can amplify emotional responses.</p>
-</div>
+    const gaugePercent = Math.max(0, Math.min(100, ugliness * 10));
+    elGaugeFill.style.width = gaugePercent + '%';
+    elGaugeLabel.innerText = `Classical → Brutalist (${ugliness.toFixed(1)})`;
 
-<div class="paragraph-card">
-<h3>3. Physiological and Cognitive Effects</h3>
-<p>Harsh architectural features can affect physiological and cognitive systems. Heart rate, blood pressure, and cortisol levels may increase in visually discordant spaces (Ulrich, 1984). Cognitive performance, including attention, working memory, and decision-making, can be impaired in monotonous or uncomfortable environments as the brain interprets visual discomfort as a subtle environmental threat.</p>
-</div>
+    let smallDesc = '';
+    if (ugliness < 3) {
+      smallDesc = "This building is visually harmonious, likely promoting positive mood, comfort, and psychological well-being, providing a sense of calm and balance in the environment.";
+    } else if (ugliness < 6) {
+      smallDesc = "This building has moderate visual impact; subtle effects on mood may occur during prolonged exposure, possibly causing mild cognitive or emotional fatigue.";
+    } else if (ugliness < 8) {
+      smallDesc = "This building may feel harsh, cold, or imposing. Prolonged exposure could contribute to negative emotional responses, mild stress, or discomfort due to visual tension and lack of harmony.";
+    } else {
+      smallDesc = "This building is visually jarring, oppressive, or discordant. Extended exposure may increase stress, tension, or depressive feelings, impairing mood, attention, and cognitive function due to environmental strain.";
+    }
+    elSmallDesc.innerText = smallDesc;
 
-<div class="paragraph-card">
-<h3>4. Context and Cultural Factors</h3>
-<p>Not all unconventional or brutalist buildings induce negative mood. Well-lit, lively spaces may be inspiring, and aesthetic perception varies culturally (Banham, 1966). Familiarity and personal experience with architectural styles significantly influence perception of visual harshness, emphasizing the context-dependent nature of environmental impact.</p>
-</div>
+    let recommendation = '';
+    if (depressionImpact >= 6) {
+      recommendation = "<span class='recommendation-tea'>Recommendation: Based on the elevated depressive impact, it is advisable to integrate calming and restorative beverages into your daily routine. Herbal teas, such as Green Tea, Chamomile, or Rooibos, have been associated with relaxation, stress reduction, and mild mood improvement. Consuming these teas in a calm environment, ideally with natural light or a pleasant view, can complement adjustments to your surroundings and support emotional well-being over time.</span>";
+    } else if (depressionImpact <= 3) {
+      recommendation = "<span class='recommendation-coffee'>Recommendation: The environment appears visually harmonious, promoting a positive mood. To further enhance alertness and cognitive performance, consider enjoying coffee. Options include Espresso, Latte, or Cappuccino, with traditional Italian or Cuban coffee varieties recommended for strong stimulation and rich flavor. Mindful consumption in a pleasant setting can elevate mood and maintain focus.</span>";
+    } else {
+      recommendation = "<span class='recommendation-moderate'>Recommendation: The environment has a moderate impact on mood. A balanced approach with either a light coffee or a soothing tea may be appropriate. Consider beverages such as Black Tea, Oolong Tea, or a mild Espresso, which can help maintain alertness while providing gentle mood support. Incorporating these drinks alongside short breaks or exposure to pleasant surroundings may optimize both cognitive performance and emotional well-being.</span>";
+    }
+    elRecommendation.innerHTML = recommendation;
 
-<div class="paragraph-card">
-<h3>5. Measures and Applications</h3>
-<p>Research on building aesthetics and mental health includes surveys, physiological monitoring, and urban studies. Surveys can capture self-reported mood relative to architectural exposure (Wineman & Peponis, 2007). Physiological metrics such as heart rate, skin conductance, and cortisol quantify stress responses. Urban studies comparing neighborhoods with harmonious versus discordant architecture inform city planning. Practical interventions include natural light, greenery, and human-scale proportions to mitigate negative psychological effects of visually harsh buildings.</p>
-</div>
+    elResult.innerHTML = `
+      <div class="paragraph-card">
+        <h3>1. Psychological Impact of "Ugly" Environments</h3>
+        <p>Buildings that are harsh, cold, or visually jarring can elicit negative emotional responses, including sadness, irritability, or tension. Minimal natural light, oppressive scale, monochrome materials, and chaotic ornamentation exacerbate stress and reduce overall well-being (Evans, 2003; Kaplan & Kaplan, 1989). Extended exposure may subtly influence mood and behavior, particularly in sensitive individuals.</p>
+      </div>
 
-<div class="paragraph-card references">
-<h3>References</h3>
-<p>Evans, G. W. (2003). <em>The built environment and mental health. Journal of Urban Health, 80(4), 536-555.</em></p>
-<p>Kaplan, R., & Kaplan, S. (1989). <em>The Experience of Nature: A Psychological Perspective</em>. Cambridge University Press.</p>
-<p>Vartanian, O., et al. (2015). <em>Architectural design and the brain. Journal of Environmental Psychology, 41, 10–18.</em></p>
-<p>Ulrich, R. S. (1984). <em>View through a window may influence recovery from surgery. Science, 224(4647), 420–421.</em></p>
-<p>Banham, R. (1966). <em>The New Brutalism: Ethic or Aesthetic?</em> London: Architectural Press.</p>
-<p>Wineman, J., & Peponis, J. (2007). <em>Space, cognition, and affect. Environment and Behavior, 39(5), 635–665.</em></p>
-</div>
-  `;
-  document.getElementById('result').innerHTML = description;
-}
+      <div class="paragraph-card">
+        <h3>2. The "Ugliness → Mood" Pathway</h3>
+        <p>Human perception of architecture depends on symmetry, proportion, color harmony, and visual complexity. Spaces deviating strongly from these principles can trigger mild stress responses, negative affect, and cognitive strain (Vartanian et al., 2015). Harmonious environments elevate mood, enhance cognition, and provide restorative experiences. The contrast between aesthetically pleasing and harsh surroundings can amplify emotional responses.</p>
+      </div>
 
-// Initialize results
-updateResults();
+      <div class="paragraph-card">
+        <h3>3. Physiological and Cognitive Effects</h3>
+        <p>Harsh architectural features can affect physiological and cognitive systems. Heart rate, blood pressure, and cortisol levels may increase in visually discordant spaces (Ulrich, 1984). Cognitive performance, including attention, working memory, and decision-making, can be impaired in monotonous or uncomfortable environments as the brain interprets visual discomfort as a subtle environmental threat.</p>
+      </div>
+
+      <div class="paragraph-card">
+        <h3>4. Context and Cultural Factors</h3>
+        <p>Not all unconventional or brutalist buildings induce negative mood. Well-lit, lively spaces may be inspiring, and aesthetic perception varies culturally (Banham, 1966). Familiarity and personal experience with architectural styles significantly influence perception of visual harshness, emphasizing the context-dependent nature of environmental impact.</p>
+      </div>
+
+      <div class="paragraph-card">
+        <h3>5. Measures and Applications</h3>
+        <p>Research on building aesthetics and mental health includes surveys, physiological monitoring, and urban studies. Surveys can capture self-reported mood relative to architectural exposure (Wineman & Peponis, 2007). Physiological metrics such as heart rate, skin conductance, and cortisol quantify stress responses. Urban studies comparing neighborhoods with harmonious versus discordant architecture inform city planning. Practical interventions include natural light, greenery, and human-scale proportions to mitigate negative psychological effects of visually harsh buildings.</p>
+      </div>
+
+      <div class="paragraph-card references">
+        <h3>References</h3>
+        <p>Evans, G. W. (2003). <em>The built environment and mental health. Journal of Urban Health, 80(4), 536-555.</em></p>
+        <p>Kaplan, R., & Kaplan, S. (1989). <em>The Experience of Nature: A Psychological Perspective</em>. Cambridge University Press.</p>
+        <p>Vartanian, O., et al. (2015). <em>Architectural design and the brain. Journal of Environmental Psychology, 41, 10–18.</em></p>
+        <p>Ulrich, R. S. (1984). <em>View through a window may influence recovery from surgery. Science, 224(4647), 420–421.</em></p>
+        <p>Banham, R. (1966). <em>The New Brutalism: Ethic or Aesthetic?</em> London: Architectural Press.</p>
+        <p>Wineman, J., & Peponis, J. (2007). <em>Space, cognition, and affect. Environment and Behavior, 39(5), 635–665.</em></p>
+      </div>
+    `;
+  }
+
+  updateResults();
 </script>
 
 </body>
